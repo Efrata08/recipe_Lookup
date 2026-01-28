@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="Style.css">
+  <link rel="stylesheet" href="recipe info.css">
+
+</head>
+
+<body class="body">
+  <div class="container">
+
+    <nav>
+      <input type="checkbox" id='check'>
+      <label for="check" class="checkbtn">
+        <i class='fas fa-bars'><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+            class="bi bi-list" viewBox="0 0 16 16">
+            <path fill-rule="evenodd"
+              d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z" />
+          </svg></i>
+      </label>
+      <label class='logo'>RECIPE WEB</label>
+      <ul>
+        <span class="navs">
+          <li><a class="active" style="text-decoration: none;" href="#homePage">Home</li></a>
+        </span>
+        <span class="navs">
+          <li><a href="#popular" style="text-decoration: none;">Popular</li></a>
+        </span>
+        <span class="navs">
+          <li><a href="#aboutUs" style="text-decoration: none;">About Us</li></a>
+        </span>
+        <span class="navs">
+          <li><a href="#footer" style="text-decoration: none;">Contact Us</li></a>
+        </span>
+      </ul>
+    </nav>
+
+
+
+
+
+    <div class="homePage" id="homePage">
+      <div class="title">
+        <h2>Find A Recipe </h2>
+      </div>
+
+
+      <div class="meal-search-box" id="search_div">
+
+        <div class="group">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g><path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z"></path></g></svg>
+          <input type="text" class="input" placeholder="Enter a name of a food" id="txtSearch">
+          <!-- <input type="text" class="search-control" placeholder="Enter an ingredient" id="txtSearch"> -->
+          <!-- <button type="submit" class="search-btn btn" id="search-btn" onclick="search()">
+            <svg style="filter: invert(1);" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30"
+              viewBox="0 0 50 50">
+              <path
+                d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z">
+              </path>
+            </svg>
+          </button> -->
+        </div>
+        
+        <!-- <input type="text" class="search-control" placeholder="Enter an ingredient" id="txtSearch">
+        <button type="submit" class="search-btn btn" id="search-btn" onclick="search()">
+          <svg style="filter: invert(1);" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="30" height="30"
+            viewBox="0 0 50 50">
+            <path
+              d="M 21 3 C 11.621094 3 4 10.621094 4 20 C 4 29.378906 11.621094 37 21 37 C 24.710938 37 28.140625 35.804688 30.9375 33.78125 L 44.09375 46.90625 L 46.90625 44.09375 L 33.90625 31.0625 C 36.460938 28.085938 38 24.222656 38 20 C 38 10.621094 30.378906 3 21 3 Z M 21 5 C 29.296875 5 36 11.703125 36 20 C 36 28.296875 29.296875 35 21 35 C 12.703125 35 6 28.296875 6 20 C 6 11.703125 12.703125 5 21 5 Z">
+            </path>
+          </svg>
+        </button> -->
+      </div>
+    </div>
+
+  </div>
+
+  <center>
+    <div class="loader-outer">
+      <div class="loader">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+    </div>
+  </center>
+  <section class="search_body" id="search_body">
+    <div class="results_cont" id="results_cont">
+    </div>
+  </section>
+
+  <!-- card images -->
+  <section class="section-popular"> 
+    <div class="popular" id = 'popular'>
+      <h1>Popular Picks</h1>
+    </div>
+
+    <div class="meal-result" id="meal-result">
+      <div id="meal">
+
+        <!-- meal item -->
+        <!-- <div class = "swiper-slide meal-item">
+      <div class = "meal-img">
+        <img class = 'image' src = "food.jpg" alt = "food">
+      </div>
+      <div class = "meal-name">
+        <h3>Potato Chips</h3>
+        <p>heyyyy</p>
+        <button class = 'recipe-btn'>Get Recipe</button>
+      </div>
+    </div> -->
+        <!-- end of meal item -->
+      </div>
+    </div>
+  </section>
+
+  <div class="aboutUs" id="aboutUs">
+    <section class="about">
+
+      <div class="about-image">
+        <img class="plate" src="https://tse2.mm.bing.net/th?id=OIP.UNCQUhqtEFTrGUpQ5xoROQHaHa&pid=Api&P=0" alt="">
+      </div>
+      <div class="about-content">
+        <h2 class="aboutTitle">About Us</h2>
+        <p>
+          Home cooks are our heroes—it's as simple as that. Recipe Web is a community built by and for kitchen experts: The
+          cooks who will dedicate the weekend to a perfect beef bourguignon but love the simplicity of a slow-cooker
+          rendition, too. The bakers who labor over a showstopping 9-layer cake but will just as happily doctor boxed
+          brownies for a decadent weeknight dessert. The entertainers who just want a solid snack spread, without tons
+          of dirty dishes at the end of the night.
+          Most importantly, Recipe Web connects home cooks with their greatest sources of inspiration — other home cooks.
+          We're the world's leading digital food brand, and that inspires us to do everything possible to keep our
+          community connected. Sixty-million home cooks deserve no less.
+        </p>
+      </div>
+  </div>
+
+
+  <!-- smoke effect -->
+  <div class="cup-wrap">
+    <div class="cup">
+      <img src="https://tse3.mm.bing.net/th?id=OIP.eBVIPwqTroYIzyEobhI9kAHaDm&pid=Api&P=0" alt="cup">
+    </div>
+
+    <div class="smoke-wrap">
+      <img class="smoke"
+        src='https://lh6.googleusercontent.com/proxy/W_Za8tZ9R83kPeC4gO5kqYAyd2mwhh0Uk5AarMXNqACtfCB-OJbN7lc5aTSJVqTOKgHD8xHVgQ8gNSD-438J3Zlq9VTy9Q=w1200-h630-p-k-no-nu'
+        alt="smoke">
+    </div>
+    <!-- <div class="smoke-wrap">
+      <img class="smoke2" src="https://tse1.mm.bing.net/th?id=OIP.FsQvjM3T6BW8A44dZmGyqgHaUe&pid=Api&P=0" alt="smoke">
+    </div>
+    <div class="smoke-wrap">
+      <img class="smoke3" src="https://tse1.mm.bing.net/th?id=OIP.FsQvjM3T6BW8A44dZmGyqgHaUe&pid=Api&P=0" alt="smoke">
+    </div> -->
+  </div>
+
+
+
+  </section>
+  </div>
+<!-- 
+  <div class="wrapper loading">
+    <div class="skeleton">
+        <div class="box_wrap">
+            <div class="single_box">
+                <div class="thumbnail">
+                    <img src="https://wallpapertag.com/wallpaper/full/d/f/1/113246-new-light-gray-background-2200x2000.jpg" alt="">
+                </div>
+                <div class="info_wrap">
+                    <h2 class="txt1">Lorem ipsum dolor sit amet.</h2>
+                    <h4 class="txt2">Lorem ipsum dolor sit amet.</h4>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>  -->
+
+
+
+
+  <script src="Script.js"></script>
+
+</body>
+
+</html>

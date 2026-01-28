@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="C:\Users\bogis\OneDrive\Desktop\searchnew..css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous"> -->
+    <title>Document</title>
+</head>
+<body>
+    <div class="container-fluid" id="header-div">
+        <div class="row">
+         <div class="col-sm-2 my-5">
+           <h4 class="header-text-main my-5"> JUST FOOD </h4>
+           </div>
+           <div class="col-sm-3 ">
+            <input  type="text" name="txtSearch" id="txtSearch" placeholder="Enter Recipe Name" required />
+      <button class="btn btn-success btn-lg" onclick="search()">Search</button>
+  </div>
+ 
+</div>
+</div> <!-- end of row -->
+<div class="row my-3">
+
+</div>
+</div>
+<div class="container-fluid">
+    <div class="row"id="results-div">
+
+        </div> 
+    </div> 
+  </div>  
+  <script>
+  
+    // global variables
+    
+    let configApiUrl = "https://api.spoonacular.com/recipes/complexSearch?";
+    let totalData = [];
+    let inputText;
+    let resultDiv = document.getElementById("results-div");
+    
+    //search() function
+    
+    function search(){
+      //alert("hi");
+      if(document.getElementById("txtSearch").value !== ""){
+       inputText = document.getElementById("txtSearch").value;
+       //alert(inputText);
+       let APIKey = "apiKey=ce409c436574c85b4b8326b16e5d20e";
+       let fetchURL = configApiUrl + APIKey + "&query=" + inputText;
+    //alert(fetchURL);
+       fetch(fetchURL)
+       .then(function(response){
+         return response.json();
+       })
+       .then(function(data){
+         console.log(data);
+         if(data.results.length > 0) {
+           totalData = data.results;
+          
+    
+            buildDOM();
+           
+         }
+       })
+      }
+      else{
+        resultDiv.innerHTML = "Sorry no such FOOD!";
+      }
+    }
+    
+    function buildDOM(){
+      resultDiv.innerHTML = "";
+      for(let i = 0; i < totalData.length; i++){
+        
+        let img = document.createElement("img");
+        let div = document.createElement('div');
+        div.setAttribute("class", "col-sm-3");
+      div.innerHTML += '<img class="img-fluid" src="'+totalData[i].image+'">'
+        
+        div.innerHTML += '<h3>' + totalData[i].title +'</h3>' ;
+        resultDiv.appendChild(div);
+      }
+    }
+    </script> 
+</body>
+</html>
